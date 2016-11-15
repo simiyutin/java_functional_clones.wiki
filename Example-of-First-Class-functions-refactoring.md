@@ -42,5 +42,5 @@ And finally, after First-Class functions refactoring we got this:
 If all possible suggested automatic refactoring are applied, result is following:
 
     public List<Invoice> findInvoicesFromCompany(List<Invoice> invoices, Predicate<Invoice> predicate) {
-        return invoices.stream().filter(predicate::test).collect(Collectors.toList());
+        return invoices.stream().filter(predicate).collect(Collectors.toList());
     }
