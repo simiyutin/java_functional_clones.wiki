@@ -70,18 +70,17 @@ All file after removing duplicates:
 
     public class Main {
 
-    public static void main(String[] args) {
-        ArrayList<Invoice> allInvoices= new ArrayList<>();
+        public static void main(String[] args) {
+            ArrayList<Invoice> allInvoices= new ArrayList<>();
 
-        allInvoices.add(new Invoice());
+            allInvoices.add(new Invoice());
 
-        List<Invoice> test2 = findInvoicesByPredicate(allInvoices, invoice -> invoice.getCustomer() == Customer.MICROSOFT);
-        List<Invoice> test3 = findInvoicesByPredicate(allInvoices, invoice -> invoice.getCustomer() == Customer.ORACLE);
+            List<Invoice> test2 = findInvoicesByPredicate(allInvoices, invoice -> invoice.getCustomer() == Customer.MICROSOFT);
+            List<Invoice> test3 = findInvoicesByPredicate(allInvoices, invoice -> invoice.getCustomer() == Customer.ORACLE);
+        }
+
+        public static List<Invoice> findInvoicesByPredicate(List<Invoice> invoices, Predicate<Invoice> invoicePredicate) {
+            List<Invoice> result = invoices.stream().filter(invoicePredicate).collect(Collectors.toList());
+            return result;
+        }
     }
-
-    public static List<Invoice> findInvoicesByPredicate(List<Invoice> invoices, Predicate<Invoice> invoicePredicate) {
-        List<Invoice> result = invoices.stream().filter(invoicePredicate).collect(Collectors.toList());
-        return result;
-    }
-
-}
